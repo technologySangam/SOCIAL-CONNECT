@@ -1,0 +1,6 @@
+{
+  "name": "Social Chat & Community Platform",
+  "description": "A full-stack social networking application to discover nearby friends, share posts, and chat in real-time.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

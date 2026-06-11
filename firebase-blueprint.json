@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User registration and account details metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullname": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "interestedIn": { "type": "string" },
+        "country": { "type": "string" },
+        "state": { "type": "string" },
+        "city": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "isAdmin": { "type": "boolean" },
+        "theme": { "type": "string" },
+        "verificationCode": { "type": "string" }
+      },
+      "required": ["id", "fullname", "username", "email", "password", "dateOfBirth", "gender", "interestedIn", "city", "isVerified"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Extended explorer user profile details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "photo": { "type": "string" },
+        "coverPhoto": { "type": "string" },
+        "bio": { "type": "string" },
+        "interests": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "userId", "photo", "coverPhoto", "bio", "interests"]
+    },
+    "UserLocation": {
+      "title": "UserLocation",
+      "description": "Last known geographical coordinates of an explorer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "latitude", "longitude", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Established mutual friendship link between two explorers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user1Id": { "type": "string" },
+        "user2Id": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "user1Id", "user2Id", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Outgoing/incoming connection proposal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "senderId", "receiverId", "status", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Record tracking blocked users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "blockerId": { "type": "string" },
+        "blockedId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "blockerId", "blockedId", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Shared visual or text status post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "gif"] },
+        "mediaUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "friends", "private"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "content", "mediaType", "visibility", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like record relating users to posts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "postId", "userId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Response comment to a shared post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "comment": { "type": "string" },
+        "parentId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "postId", "userId", "comment", "createdAt"]
+    },
+    "PostShare": {
+      "title": "PostShare",
+      "description": "Post share indicator mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "postId", "userId", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "One-on-one direct message channel mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user1Id": { "type": "string" },
+        "user2Id": { "type": "string" },
+        "lastMessageAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "user1Id", "user2Id", "lastMessageAt", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a private Chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "file", "audio"] },
+        "mediaUrl": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "isSeen": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "chatId", "senderId", "content", "mediaType", "isRead", "isSeen", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Multi-individual group discussion space.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "avatar": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "description", "avatar", "creatorId", "createdAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Reflecting memberships inside an interactive group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "joinedAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "userId", "role", "joinedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Active message inside an interactive group workspace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "file", "audio"] },
+        "mediaUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "senderId", "content", "mediaType", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert system detailing specific updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "type": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "message": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "senderId", "type", "relatedId", "message", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Explorer reported issues detailing target elements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reportedPostId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "reporterId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User registration collections and preferences."
+    },
+    "profiles": {
+      "schema": "Profile",
+      "description": "Expanded user profile options, links, and bios."
+    },
+    "user_locations": {
+      "schema": "UserLocation",
+      "description": "Live GPS coordinates tracking for discoverability."
+    },
+    "friendships": {
+      "schema": "Friendship",
+      "description": "Active friendships established on the workspace."
+    },
+    "friend_requests": {
+      "schema": "FriendRequest",
+      "description": "Active or completed friend requests details."
+    },
+    "blocked_users": {
+      "schema": "BlockedUser",
+      "description": "User blocking and restriction details."
+    },
+    "posts": {
+      "schema": "Post",
+      "description": "Shared activity posts, statuses, and links."
+    },
+    "post_likes": {
+      "schema": "PostLike",
+      "description": "Likes registered to individual posts."
+    },
+    "post_comments": {
+      "schema": "Comment",
+      "description": "Nested feedback comments of community members."
+    },
+    "post_shares": {
+      "schema": "PostShare",
+      "description": "Community user sharing logs."
+    },
+    "chats": {
+      "schema": "Chat",
+      "description": "Community private messaging channel setups."
+    },
+    "messages": {
+      "schema": "Message",
+      "description": "Active private messaging records."
+    },
+    "groups": {
+      "schema": "Group",
+      "description": "Interactive group channels created on the platform."
+    },
+    "group_members": {
+      "schema": "GroupMember",
+      "description": "Individual member rosters of groups."
+    },
+    "group_messages": {
+      "schema": "GroupMessage",
+      "description": "Group chat and reactive updates messages."
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "Notification inbox records for user dashboards."
+    },
+    "reports": {
+      "schema": "Report",
+      "description": "Moderator compliance reports generated on compliance."
+    }
+  }
+}
